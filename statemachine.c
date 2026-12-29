@@ -157,7 +157,9 @@ void SM_LTT_State_Machine(void) {
             break;
 
         case LTT_STATE_TX_END:
-            next_state = reload_config ? LTT_STATE_INIT : LTT_STATE_RX;
+            if(cc1200_state == CC1200_STATE_IDLE || cc1200_state == CC1200_STATE_RX) {
+                next_state = reload_config ? LTT_STATE_INIT : LTT_STATE_RX;
+            }
             break;
 
         case LTT_STATE_RX: {
